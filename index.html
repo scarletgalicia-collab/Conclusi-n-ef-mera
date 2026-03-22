@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Conclusión efímera</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=Syne:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      margin: 0;
+      background: #080808;
+      color: #f3efe8;
+      font-family: 'Cormorant Garamond', serif;
+      line-height: 1.6;
+    }
+
+    .contenedor {
+      width: 88%;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 50px 0 80px;
+    }
+
+    h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 52px;
+      margin-bottom: 10px;
+      line-height: 1;
+    }
+
+    .subtitulo {
+      font-size: 20px;
+      color: #c7bfb3;
+      margin-bottom: 30px;
+      max-width: 720px;
+    }
+
+    .concepto {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid rgba(255,255,255,0.08);
+      padding: 24px;
+      border-radius: 18px;
+      margin-bottom: 30px;
+      font-size: 21px;
+    }
+
+    .acciones {
+      margin-bottom: 20px;
+    }
+
+    button {
+      background: transparent;
+      color: #f3efe8;
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-family: 'Syne', sans-serif;
+      font-size: 14px;
+      cursor: pointer;
+      margin-right: 10px;
+    }
+
+    button:hover {
+      background: rgba(255,255,255,0.06);
+    }
+
+    img {
+      width: 100%;
+      max-height: 560px;
+      object-fit: cover;
+      border-radius: 18px;
+      display: block;
+      margin-bottom: 12px;
+      filter: contrast(1.1) brightness(0.9);
+    }
+
+    .pie-imagen {
+      color: #a79f95;
+      font-size: 18px;
+      font-style: italic;
+      margin-bottom: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      min-height: 180px;
+      background: #111;
+      color: #f3efe8;
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 18px;
+      font-size: 20px;
+      box-sizing: border-box;
+      resize: vertical;
+      margin-bottom: 20px;
+    }
+
+    .resultado {
+      margin-top: 30px;
+      padding: 24px;
+      border-left: 2px solid #a44343;
+      background: rgba(255,255,255,0.03);
+      border-radius: 0 18px 18px 0;
+    }
+
+    .resultado strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 1px;
+      color: #d8a4a4;
+      margin-bottom: 12px;
+    }
+
+    #textoFinal {
+      font-size: 26px;
+      line-height: 1.5;
+      min-height: 90px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="contenedor">
+    <h1>Conclusión efímera</h1>
+
+    <p class="subtitulo">
+      una máquina de textos mutantes entre provocación visual, escritura humana e interferencia algorítmica
+    </p>
+
+    <div class="concepto">
+      Esta pieza no busca imágenes correctas, sino detonadores.  
+      Cada imagen es un punto de partida para una lectura inestable.  
+      Escribe a partir de lo que ves. No describas: desvíate.  
+      La interfaz devuelve una conclusión efímera: una mutación entre tu lenguaje y un sistema que no comprende, pero reorganiza.  
+      Aquí, la interpretación no es verdad: es fricción.
+    </div>
+
+    <div class="acciones">
+      <button onclick="cambiarImagen()">Cambiar imagen</button>
+      <button onclick="mutarTexto()">Crear conclusión efímera</button>
+    </div>
+
+    <img id="imagen" src="imagen1.jpg" alt="imagen de partida">
+    <div class="pie-imagen">archivo LATIDO / imagen de partida</div>
+
+    <textarea id="entradaUsuario" placeholder="Escribe lo que esta imagen te provoca, te rompe o te inventa."></textarea>
+
+    <div class="resultado">
+      <strong>Conclusión efímera</strong>
+      <div id="textoFinal">Aquí aparecerá el texto mutado.</div>
+    </div>
+
+  </div>
+
+  <script>
+    const imagenes = [
+      "imagen1.jpg",
+      "imagen2.jpg",
+      "imagen3.jpg",
+      "imagen4.jpg",
+      "imagen5.jpg",
+      "imagen6.jpg",
+      "imagen7.jpg",
+      "imagen8.jpg",
+      "imagen9.jpg",
+      "imagen10.jpg"
+    ];
+
+    const aperturas = [
+      "La imagen no se deja fijar y entonces",
+      "Tu lectura abre una zona donde",
+      "Entre lo visible y lo escrito aparece",
+      "La escena se desplaza cuando",
+      "La interfaz recoge tu gesto y devuelve"
+    ];
+
+    const mutaciones = [
+      "el cuerpo se comporta como archivo",
+      "la materia empieza a recordar",
+      "la imagen deja de ser imagen",
+      "lo visible se vuelve síntoma",
+      "el lenguaje se expande fuera de sí",
+      "la percepción se desorganiza"
+    ];
+
+    const cierres = [
+      "Nada aquí se resuelve: solo cambia de forma.",
+      "La conclusión no explica: desplaza.",
+      "La máquina no entiende, pero reorganiza.",
+      "La imagen ya no pertenece a quien la mira.",
+      "Toda lectura también es una invención."
+    ];
+
+    function aleatorio(lista) {
+      return lista[Math.floor(Math.random() * lista.length)];
+    }
+
+    function cambiarImagen() {
+      document.getElementById("imagen").src = aleatorio(imagenes);
+    }
+
+    function mutarTexto() {
+      let texto = document.getElementById("entradaUsuario").value.trim();
+
+      if (texto === "") {
+        texto = "la imagen insiste en algo que no puedo nombrar";
+      }
+
+      const resultado =
+        aleatorio(aperturas) + " " +
+        texto.toLowerCase() + ". " +
+        aleatorio(mutaciones) + ". " +
+        aleatorio(cierres);
+
+      document.getElementById("textoFinal").innerText = resultado;
+    }
+
+    cambiarImagen();
+  </script>
+
+</body>
+</html>
